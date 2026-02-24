@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sethi Portfolio Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js" defer></script>
+  <script src="scripts.js" defer></script>
+</head>
+<body>
+  <div class="halo"></div>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Sethi Portfolio</p>
+        <h1>Strategy Command Center</h1>
+        <p class="lede">
+          A unified view of the Apple-glass inspired Sethi portfolio composed of the 5‑minute trail
+          engine, legwise skip straddle, and the PDH/PDL breakout signal. Every stat is drawn from
+          your Codex-powered backtests.
+        </p>
+      </div>
+      <div class="hero-panel">
+        <p class="hero-panel__label">Optimized capital stack</p>
+        <p class="hero-panel__value">10 Cr total deployment</p>
+        <p class="hero-panel__note">Trail (1.5 Cr) · Legwise Skip (25L per legwise unit) · PDH/PDL (3L)</p>
+      </div>
+    </header>
+
+    <section class="metrics">
+      <div class="section-heading">
+        <p class="eyebrow">Strategy fingerprints</p>
+        <h2>Live metrics</h2>
+      </div>
+      <div class="metric-grid">
+        <article class="metric-card" data-strategy="Trail">
+          <h3>Trail / Entry (5m)</h3>
+          <p class="metric-value" data-metric="total_pnl"></p>
+          <p class="metric-label">Total PnL (base units)</p>
+          <div class="metric-row">
+            <span>Win rate</span>
+            <span data-metric="win_rate"></span>
+          </div>
+          <div class="metric-row">
+            <span>Sharpe (per-trade)</span>
+            <span data-metric="sharpe_leg"></span>
+          </div>
+          <div class="metric-row">
+            <span>Trades</span>
+            <span data-metric="trades"></span>
+          </div>
+        </article>
+        <article class="metric-card" data-strategy="Legwise">
+          <h3>Legwise Skip</h3>
+          <p class="metric-value" data-metric="total_pnl"></p>
+          <p class="metric-label">Total PnL (base units)</p>
+          <div class="metric-row">
+            <span>Win rate</span>
+            <span data-metric="win_rate"></span>
+          </div>
+          <div class="metric-row">
+            <span>Sharpe (per-trade)</span>
+            <span data-metric="sharpe_leg"></span>
+          </div>
+          <div class="metric-row">
+            <span>Trades</span>
+            <span data-metric="trades"></span>
+          </div>
+        </article>
+        <article class="metric-card" data-strategy="PDH_PDL">
+          <h3>PDH / PDL breakout</h3>
+          <p class="metric-value" data-metric="total_pnl"></p>
+          <p class="metric-label">Total PnL (base units)</p>
+          <div class="metric-row">
+            <span>Win rate</span>
+            <span data-metric="win_rate"></span>
+          </div>
+          <div class="metric-row">
+            <span>Sharpe (per-trade)</span>
+            <span data-metric="sharpe_leg"></span>
+          </div>
+          <div class="metric-row">
+            <span>Trades</span>
+            <span data-metric="trades"></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="charts">
+      <div class="section-heading">
+        <p class="eyebrow">Regime tracking</p>
+        <h2>Equity & drawdown lanes</h2>
+      </div>
+      <div class="chart-hulls">
+        <div class="chart-card">
+          <div class="chart-title">Cumulative equity</div>
+          <canvas id="equityChart"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">Drawdown bands</div>
+          <canvas id="drawdownChart"></canvas>
+        </div>
+      </div>
+      <p class="chart-caption">
+        Rolling drawdown bands highlight regime shifts so you can time allocations between the higher-
+        Sharpe mix versus the higher-mean mix.
+      </p>
+    </section>
+
+    <section class="strategy-suite">
+      <div>
+        <p class="eyebrow">Strategy architecture</p>
+        <h2>How each signal behaves</h2>
+      </div>
+      <div class="strategy-grid">
+        <article>
+          <h3>Trail (5‑min)</h3>
+          <p>Entry logic: uses 5‑minute bars to trail each CE/PE leg until premium momentum stalls. Adds
+            capital only after SL trailing confirms directional fatigue.</p>
+          <ul>
+            <li>Capital per unit: ₹1.5 crore</li>
+            <li>Main edge: systematic delta-neutral trailing with calibrated SL</li>
+            <li>Ideal for Sharpe-targeted buckets</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Legwise Skip</h3>
+          <p>Straddles every 5 minutes with 20% legwise SL, capping at 10 legs per side and rebalancing
+            only when a leg breakeven occurs.</p>
+          <ul>
+            <li>Capital ticket per legwise unit: ₹25 lakh</li>
+            <li>Great for mean-seeking, higher-frequency exposure</li>
+            <li>Stops adding when one side hits the ceiling, restoring equilibrium instead</li>
+          </ul>
+        </article>
+        <article>
+          <h3>PDH/PDL breakouts</h3>
+          <p>Sell ATM directionally when price breaks above previous high or below previous low and aligns
+            with EMA/RSI confirmation. All positions squared off by 3:20pm.</p>
+          <ul>
+            <li>Capital per lot: ₹3 lakh</li>
+            <li>Variant-ready: add strip resets when SL touches entry, hourly re-entry</li>
+            <li>Best deployed as nimble tactical overlay</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="portfolio-section">
+      <div>
+        <p class="eyebrow">Portfolio combos</p>
+        <h2>Guiding allocations</h2>
+      </div>
+      <div class="portfolio-grid">
+        <div class="glass-card">
+          <h3>Highest Sharpe</h3>
+          <p>Lean on trail coverage and PDH/PDL tactical bursts. Suggested ratio: 4 trail units + 10 legwise + 120 PDH/PDL lots.</p>
+        </div>
+        <div class="glass-card">
+          <h3>Maximum money</h3>
+          <p>Dominate with legwise skip (high turnover) and top it with a single trail leg for stability. Consider 1 trail + 40 legwise units + 50 PDH/PDL lots.</p>
+        </div>
+        <div class="glass-card">
+          <h3>Highest win rate</h3>
+          <p>Blend trail and PDH/PDL because their win rates are materially better; scale legwise only when regimes calm down.</p>
+        </div>
+        <div class="glass-card">
+          <h3>Dynamic mix</h3>
+          <p>Use drawdown bands from the charts to dial between the higher-mean and higher-Sharpe mixes, switching when drawdown exceeds your limit.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <p class="eyebrow">Next steps</p>
+        <h2>Deploy via GitHub Pages</h2>
+        <p>
+          Drop this `docs/` folder onto your repository root, enable GitHub Pages from the branch settings,
+          and the dashboard will sit at `https://<your-org>.github.io/<repo>/`. The page is dark-mode friendly and shines as a single-page control panel for the Sethi portfolio.
+        </p>
+      </div>
+      <a class="cta" href="https://github.com" target="_blank" rel="noreferrer">Review the repo</a>
+    </footer>
+  </div>
+</body>
+</html>
